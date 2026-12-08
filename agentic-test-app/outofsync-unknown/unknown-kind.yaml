@@ -4,5 +4,9 @@ apiVersion: testdata.agentic.io/v1
 kind: UnknownKind
 metadata:
   name: unknown-workload
+  annotations:
+    # Documented form of this option is the per-resource annotation; the
+    # Application also sets it in spec.syncPolicy.syncOptions.
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
 spec:
   purpose: agentic-trigger-unknown-health-fixture

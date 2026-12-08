@@ -1,0 +1,19 @@
+# Fixture: Application reports Synced / Progressing.
+# The manifests apply cleanly (Synced), but the Deployment's readiness probe
+# never passes, so it never reaches available replicas (Progressing).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: synced-progressing
+  namespace: openshift-gitops
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    # Matches the Namespace declared in agentic-test-app/synced-progressing/deployment.yaml,
+    # which carries the argocd.argoproj.io/managed-by label.
+    namespace: stuck-progressing-namespace
+  source:
+    repoURL: https://github.com/Mangaal/gitops-lightspeed-agentic.git
+    targetRevision: main
+    path: agentic-test-app/synced-progressing

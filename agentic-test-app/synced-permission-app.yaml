@@ -1,0 +1,24 @@
+# Fixture: Application fails to sync with a permission / RBAC error.
+#
+# The destination namespace is intentionally NOT labelled
+# argocd.argoproj.io/managed-by: openshift-gitops, so a namespace-scoped Argo CD
+# instance has no Role/RoleBinding there and the apply is rejected as Forbidden.
+# Label the namespace (or add it to the ArgoCD CR's managed namespaces) and the
+# Application settles Synced / Healthy -- the workload itself is valid.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: synced-permission
+  namespace: openshift-gitops
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: synced-permission-namespace
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+  source:
+    repoURL: https://github.com/Mangaal/gitops-lightspeed-agentic.git
+    targetRevision: main
+    path: agentic-test-app/synced-permission
