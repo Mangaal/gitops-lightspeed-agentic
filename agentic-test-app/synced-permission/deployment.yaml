@@ -1,4 +1,6 @@
-
+# Valid workload. It only fails to sync because the Argo CD instance lacks
+# permission in the destination namespace -- see synced-permission-app.yaml.
+# No namespace is set here, so it lands in spec.destination.namespace.
 apiVersion: apps/v1
 kind: Deployment
 metadata:

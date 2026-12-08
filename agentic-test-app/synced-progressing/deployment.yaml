@@ -14,6 +14,10 @@ metadata:
     app: stuck-progressing
 spec:
   replicas: 1
+  # Without this, the Deployment controller sets Progressing=False with reason
+  # ProgressDeadlineExceeded after the 600s default, and Argo CD flips the
+  # Application from Progressing to Degraded. Max int32 keeps it Progressing.
+  progressDeadlineSeconds: 2147483647
   selector:
     matchLabels:
       app: stuck-progressing

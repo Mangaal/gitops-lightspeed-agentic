@@ -1,0 +1,21 @@
+# Fixture: Application reports Synced / Degraded, with the pod in ImagePullBackOff.
+#
+# The manifests apply cleanly (Synced). The container image tag does not exist,
+# so the pod never starts; after progressDeadlineSeconds the Deployment is
+# marked ProgressDeadlineExceeded and Argo CD reports the Application Degraded.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: synced-imagepullbackoff
+  namespace: openshift-gitops
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    # Matches the Namespace declared in
+    # agentic-test-app/synced-imagepullbackoff/deployment.yaml.
+    namespace: imagepullbackoff-namespace
+  source:
+    repoURL: https://github.com/Mangaal/gitops-lightspeed-agentic.git
+    targetRevision: main
+    path: agentic-test-app/synced-imagepullbackoff
